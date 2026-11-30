@@ -1,3 +1,9 @@
+/* The design is dark only. Telling the browser stops forced dark modes (Samsung, Chrome) from
+   changing our colors, and gives dark form controls and scrollbars. */
+:root {
+    color-scheme: dark;
+}
+
 body {
     margin: 0;
     font-family: system-ui, sans-serif;

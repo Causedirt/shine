@@ -19,5 +19,5 @@ Do these in order. Each step is small and works on its own.
 ## Stretch ideas
 - Darkness check and dynamic sky background from the sun's elevation at the chosen location.
 - Cloud cover from a weather API.
-- Push notification or alert when the chance goes up (uses the service worker from step 12).
+- Push notification when the chance is high at the user's place (uses the service worker from step 12). Needs a small server, since GitHub Pages can't run code: Web Push + a free Cloudflare Worker with a cron timer that stores subscriptions (with locations rounded to ~10 km), checks Kp, clouds and darkness, and pushes at most once per night above a threshold (e.g. 30%). Steps: permission + test notification → Worker storing subscriptions → send a push → cron + aurora check. Mention stored locations in the privacy policy.
 - Light pollution: a "City / Suburbs / Dark countryside" selector that shifts the 50% line (city ≈ +1 Kp needed, suburbs ≈ +0.5). Real data (World Atlas of night sky brightness) has no simple free API.
