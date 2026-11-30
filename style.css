@@ -1,0 +1,302 @@
+body {
+    margin: 0;
+    font-family: system-ui, sans-serif;
+    color: #e6ecff;
+    background: #050816;
+    min-height: 100vh;
+}
+
+
+/* Sky background: a fixed layer behind the page. app.js sets the colors and layer opacities. */
+#sky {
+    --sky-top: #050816;
+    --sky-mid: #08122a;
+    --sky-bottom: #0b1d3a;
+    --land-far: #18244f;
+    --land-near: #080e20;
+    --water-top: #1e326e;
+    --water-bottom: #0e183c;
+    --shimmer: rgba(170, 190, 255, 0.25);
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    overflow: hidden;
+    background: linear-gradient(var(--sky-top), var(--sky-mid), var(--sky-bottom));
+}
+
+.sky-layer {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transition: opacity 2s ease;
+}
+
+#sky-stars {
+    opacity: 1;   /* night by default, until we know the place */
+}
+
+#sky-stars svg {
+    position: absolute;   /* the 4 star layers lie on top of each other */
+    inset: 0;
+    width: 100%;
+    height: 100%;
+}
+
+/* Twinkling: each layer fades a bit up and down, at its own speed and starting point,
+   so stars all over the sky flicker out of step with each other */
+.twinkle {
+    animation: twinkle ease-in-out infinite;
+    will-change: opacity;
+}
+.twinkle-1 { animation-duration: 2.3s; }
+.twinkle-2 { animation-duration: 3.7s; animation-delay: -1.2s; }
+.twinkle-3 { animation-duration: 5.3s; animation-delay: -2.9s; }
+
+@keyframes twinkle {
+    0%, 100% { opacity: 1; }
+    50%      { opacity: 0.35; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .twinkle {
+        animation: none;
+    }
+}
+
+#sky-aurora {
+    width: 100%;
+    height: 100%;
+    /* No CSS filters here: they are re-applied every frame and made it lag. The glow is drawn in app.js. */
+}
+
+/* Wispy clouds: one big soft layer, drifting slowly. Fades out toward the horizon. */
+#sky-clouds {
+    inset: -10%;   /* larger than the screen, so the drift never shows an edge */
+    will-change: transform;   /* drawn once, then just moved by the graphics card */
+    animation: cloud-drift 120s ease-in-out infinite alternate;
+    -webkit-mask-image: linear-gradient(black 0%, black 45%, transparent 85%);
+    mask-image: linear-gradient(black 0%, black 45%, transparent 85%);
+}
+
+#sky-clouds svg {
+    display: block;
+}
+
+@keyframes cloud-drift {
+    from { transform: translateX(-6%); }
+    to   { transform: translateX(6%); }
+}
+
+/* Respect users who have turned off animations in their system settings */
+@media (prefers-reduced-motion: reduce) {
+    #sky-clouds {
+        animation: none;
+    }
+}
+
+/* Landscape silhouette along the bottom of the screen */
+#landscape {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: 32vh;
+}
+
+header, main, footer {
+    padding: 16px;
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+/* Page title */
+header {
+    padding-top: 32px;
+}
+
+header h1 {
+    display: inline-block;      /* so the gradient spans just the word, not the whole page width */
+    margin: 0;
+    font-family: "Unbounded", system-ui, sans-serif;   /* fallbacks if the font can't load */
+    font-size: clamp(3.2rem, 14vw, 5.5rem);   /* grows with the screen, between a min and a max */
+    font-weight: 800;
+    letter-spacing: -0.02em;    /* big text looks better slightly tighter */
+    line-height: 1.15;
+
+    /* Aurora-colored letters, layered like a real aurora: purple on top, then teal,
+       green, and a bright white-green lower edge. Painted as a background, cut to the text. */
+    background: linear-gradient(to bottom, #b388ff 10%, #7fb8ff 35%, #5ee0e6 50%, #6dffb0 72%, #e6fff1 95%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+
+    /* A dark shadow keeps it readable on a bright day sky; the green one makes it glow */
+    filter:
+        drop-shadow(0 2px 4px rgba(0, 0, 0, 0.35))
+        drop-shadow(0 0 16px rgba(109, 255, 176, 0.35));
+
+    animation: title-glow 6s ease-in-out infinite alternate;
+}
+
+/* The glow slowly brightens and fades, like the aurora itself */
+@keyframes title-glow {
+    from {
+        filter:
+            drop-shadow(0 2px 4px rgba(0, 0, 0, 0.35))
+            drop-shadow(0 0 10px rgba(109, 255, 176, 0.2));
+    }
+    to {
+        filter:
+            drop-shadow(0 2px 4px rgba(0, 0, 0, 0.35))
+            drop-shadow(0 0 22px rgba(109, 255, 176, 0.5));
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    header h1 {
+        animation: none;
+    }
+}
+
+.tagline {
+    margin: 4px 0 0;
+    font-size: 1rem;
+    color: rgba(230, 236, 255, 0.75);
+    text-shadow: 0 1px 8px rgba(0, 0, 0, 0.35);
+}
+
+main {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));   /* max 3 columns in 900px */
+    gap: 16px;
+}
+
+section {
+    background: rgba(8, 20, 62, 0.6);   /* deep navy glass: readable on a bright day sky too */
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: 22px;
+    padding: 16px;
+}
+
+#kp-now, #aurora-chance {
+    font-size: 3rem;
+    font-weight: bold;
+    color: #6dffb0;
+    margin: 0;
+}
+
+.note {
+    font-size: 0.85rem;
+    color: rgba(230, 236, 255, 0.6);
+}
+
+/* "Best tonight" line: set apart from the details above it */
+#best-time {
+    margin-bottom: 0;
+    padding-top: 10px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    font-weight: 600;
+}
+
+#best-time:empty {
+    display: none;   /* no line at all until there's something to say */
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th, td {
+    text-align: left;
+    padding: 4px 8px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+section:has(#forecast) {
+    grid-column: 1 / -1;
+}
+
+/* Solar wind: a full-width card with the two values side by side (stacked on narrow phones) */
+#wind-card {
+    grid-column: 1 / -1;
+}
+
+.wind-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px;
+}
+
+.label {
+    margin: 0;
+    color: rgba(230, 236, 255, 0.75);
+}
+
+.big {
+    font-size: 2.2rem;
+    font-weight: bold;
+    margin: 4px 0;
+}
+
+/* Colors for how good the value is for aurora (set by app.js) */
+.level-quiet  { color: #9fb0d9; }
+.level-good   { color: #6dffb0; }
+.level-strong { color: #ffd166; }
+
+.chart-box {
+    position: relative;
+    height: 220px;
+    margin-bottom: 16px;
+}
+
+
+/* Location search */
+#search-form {
+    display: flex;
+    gap: 8px;
+    margin-top: 8px;
+}
+
+#search-input {
+    flex: 1;
+    min-width: 0;
+}
+
+input, button {
+    font: inherit;
+    color: inherit;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 8px;
+    padding: 6px 10px;
+}
+
+button {
+    cursor: pointer;
+}
+
+button:hover {
+    background: rgba(255, 255, 255, 0.16);
+}
+
+input:focus {
+    outline: 2px solid #6dffb0;
+    outline-offset: 1px;
+}
+
+#search-results {
+    list-style: none;
+    padding: 0;
+    margin: 8px 0;
+}
+
+#search-results button {
+    width: 100%;
+    text-align: left;
+    margin-bottom: 4px;
+}
+
+#gps-button {
+    width: 100%;
+}

@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Shine · Northern lights forecast</title>
+        <link rel="icon" href="logo.svg" type="image/svg+xml">
+        <!-- Title font: Unbounded, only weight 800 and only the letters in "Shine" (tiny download) -->
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@800&text=Shine&display=swap">
+        <link rel="stylesheet" href="style.css">
+        <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js" defer></script>
+        <script src="app.js" defer></script>
+    </head>
+    <body>
+
+        <!-- Background sky, drawn behind everything and controlled from app.js -->
+        <div id="sky" aria-hidden="true">
+            <div class="sky-layer" id="sky-stars"></div>
+            <canvas class="sky-layer" id="sky-aurora"></canvas>
+            <!-- Wispy, painterly clouds: soft noise tinted like the sky. app.js sets color and amount. -->
+            <div class="sky-layer" id="sky-clouds">
+                <svg width="100%" height="100%">
+                    <filter id="cloud-wisp" x="0" y="0" width="100%" height="100%">
+                        <feTurbulence type="fractalNoise" baseFrequency="0.0022 0.007" numOctaves="4" seed="11"/>
+                        <feColorMatrix id="cloud-matrix" type="matrix"
+                            values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 3 -1"/>
+                        <feGaussianBlur stdDeviation="6"/>
+                    </filter>
+                    <rect width="100%" height="100%" filter="url(#cloud-wisp)"/>
+                </svg>
+            </div>
+
+            <!-- Landscape at the bottom: far hills, a lake, a near shore with spruce trees -->
+            <svg id="landscape" viewBox="0 0 1200 300" preserveAspectRatio="xMidYMax slice">
+                <defs>
+                    <linearGradient id="water" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0" style="stop-color: var(--water-top)"/>
+                        <stop offset="1" style="stop-color: var(--water-bottom)"/>
+                    </linearGradient>
+                </defs>
+                <path style="fill: var(--land-far)"
+                    d="M0 196 C 120 170, 230 182, 330 176 S 520 150, 640 168 S 860 160, 960 178 S 1120 165, 1200 182 L1200 212 L0 212 Z"/>
+                <rect y="208" width="1200" height="92" style="fill: url(#water)"/>
+                <g style="fill: var(--shimmer)">
+                    <rect x="180" y="226" width="140" height="2" rx="1"/>
+                    <rect x="420" y="238" width="220" height="2" rx="1"/>
+                    <rect x="300" y="252" width="90" height="2" rx="1"/>
+                    <rect x="700" y="232" width="120" height="2" rx="1"/>
+                </g>
+                <path style="fill: var(--land-near)"
+                    d="M0 300 L0 270 C 180 262, 360 280, 560 272 S 860 238, 1000 236 S 1150 246, 1200 244 L1200 300 Z"/>
+                <g style="fill: var(--land-near)">
+                    <path d="M870 252 l-14 0 l10 -16 l-7 0 l11 -18 l-6 0 l9 -16 l9 16 l-6 0 l11 18 l-7 0 l10 16 z"/>
+                    <path d="M930 244 l-18 0 l13 -20 l-9 0 l14 -22 l-8 0 l11 -20 l11 20 l-8 0 l14 22 l-9 0 l13 20 z"/>
+                    <path d="M985 240 l-12 0 l9 -14 l-6 0 l9 -15 l-5 0 l8 -14 l8 14 l-5 0 l9 15 l-6 0 l9 14 z"/>
+                    <path d="M1060 243 l-20 0 l14 -22 l-10 0 l16 -24 l-9 0 l12 -22 l12 22 l-9 0 l16 24 l-10 0 l14 22 z"/>
+                    <path d="M1130 246 l-14 0 l10 -16 l-7 0 l11 -18 l-6 0 l9 -16 l9 16 l-6 0 l11 18 l-7 0 l10 16 z"/>
+                </g>
+            </svg>
+        </div>
+
+        <header>
+            <h1>Shine</h1>
+            <p class="tagline">Northern lights forecast</p>
+        </header>
+
+
+
+        <main>
+            <section>
+                <h2>Current Kp</h2>
+                <p id="kp-now">…</p>
+                <p id="updated" class="note">Loading Kp from NOAA…</p>
+            </section>
+
+            <section>
+                <h2>Location</h2>
+                <p id="location">Finding your location...</p>
+                <form id="search-form">
+                    <input id="search-input" type="search" placeholder="Search">
+                    <button type="submit">Search</button>
+                </form>
+                <ul id="search-results"></ul>
+
+                <button id="gps-button" type="button">Use my location</button>
+            </section>
+
+            <section>
+                <h2>Chance to see aurora</h2>
+                <p id="aurora-chance">…</p>
+                <p id="chance-details">Waiting for your location and Kp data…</p>
+                <p id="best-time"></p>
+            </section>
+
+            <section id="wind-card">
+                <h2>Solar wind right now</h2>
+                <div class="wind-stats">
+                    <div>
+                        <p class="label">Speed</p>
+                        <p id="wind-speed" class="big">…</p>
+                        <p id="wind-speed-note" class="note"></p>
+                    </div>
+                    <div>
+                        <p class="label">Bz (magnetic field, north–south)</p>
+                        <p id="wind-bz" class="big">…</p>
+                        <p id="wind-bz-note" class="note"></p>
+                    </div>
+                </div>
+                <p id="wind-updated" class="note">Loading solar wind…</p>
+            </section>
+
+            <section>
+                <h2>Forecast</h2>
+                <div class="chart-box">
+                    <canvas id="kp-chart"></canvas>
+                </div>
+                <div id="forecast"><p class="note">Loading forecast…</p></div>
+            </section>
+        </main>
+
+
+
+        <footer>
+            <p>Data: NOAA Space Weather Prediction Center · Weather and places: Open-Meteo.com</p>
+        </footer>
+
+    </body>
+</html>

@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+    <defs>
+        <!-- Night sky background -->
+        <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#132262"/>
+            <stop offset="1" stop-color="#050816"/>
+        </linearGradient>
+
+        <!-- Aurora colors, layered like the real thing: purple on top, bright white-green at the bottom -->
+        <linearGradient id="aurora" gradientUnits="userSpaceOnUse" x1="0" y1="95" x2="0" y2="415">
+            <stop offset="0"    stop-color="#b388ff"/>
+            <stop offset="0.3"  stop-color="#7fb8ff"/>
+            <stop offset="0.5"  stop-color="#5ee0e6"/>
+            <stop offset="0.75" stop-color="#6dffb0"/>
+            <stop offset="1"    stop-color="#e6fff1"/>
+        </linearGradient>
+
+        <!-- Glow: a blurred copy of the S behind the sharp one -->
+        <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
+            <feGaussianBlur stdDeviation="14" result="blur"/>
+            <feMerge>
+                <feMergeNode in="blur"/>
+                <feMergeNode in="SourceGraphic"/>
+            </feMerge>
+        </filter>
+
+        <!-- Keep everything inside the rounded square -->
+        <clipPath id="shape">
+            <rect width="512" height="512" rx="112"/>
+        </clipPath>
+    </defs>
+
+    <g clip-path="url(#shape)">
+        <rect width="512" height="512" fill="url(#bg)"/>
+
+        <!-- A few stars -->
+        <g fill="#ffffff">
+            <circle cx="92"  cy="96"  r="3"   opacity="0.8"/>
+            <circle cx="420" cy="82"  r="2.5" opacity="0.7"/>
+            <circle cx="448" cy="210" r="2"   opacity="0.6"/>
+            <circle cx="70"  cy="250" r="2"   opacity="0.5"/>
+            <circle cx="120" cy="420" r="2.5" opacity="0.6"/>
+            <circle cx="400" cy="300" r="2"   opacity="0.5"/>
+            <circle cx="250" cy="60"  r="2"   opacity="0.6"/>
+        </g>
+
+        <!-- The aurora S: one thick ribbon with the aurora gradient and a glow -->
+        <path d="M 360 150 C 320 104, 172 100, 165 175 C 158 248, 352 250, 350 332 C 348 412, 196 420, 150 362"
+              fill="none" stroke="url(#aurora)" stroke-width="64" stroke-linecap="round" filter="url(#glow)"/>
+
+        <!-- A thin bright core along the ribbon, so it looks like light, not paint -->
+        <path d="M 360 150 C 320 104, 172 100, 165 175 C 158 248, 352 250, 350 332 C 348 412, 196 420, 150 362"
+              fill="none" stroke="#f2fff8" stroke-width="12" stroke-linecap="round" opacity="0.35"/>
+
+        <!-- Hills on the horizon -->
+        <path d="M0 458 C 120 432, 220 452, 300 444 S 440 426, 512 440 L512 512 L0 512 Z" fill="#040814"/>
+    </g>
+</svg>
