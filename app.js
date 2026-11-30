@@ -869,6 +869,13 @@ setInterval(updateChance, MINUTE);
 // Every 15 minutes: download fresh data (NOAA updates every few hours anyway, so be polite)
 setInterval(refreshData, 15 * MINUTE);
 
+// Installable app: register the service worker (sw.js). Old browsers without support just skip it.
+if ("serviceWorker" in navigator) {
+    navigator.serviceWorker.register("sw.js").catch((err) => {
+        console.warn("Service worker failed:", err.message);
+    });
+}
+
 // Browsers slow timers down in hidden tabs. When the user comes back, update straight away
 // (but only if the data is more than 5 minutes old, so quick tab switches don't re-download).
 document.addEventListener("visibilitychange", () => {
