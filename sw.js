@@ -4,7 +4,7 @@
 // so offline the page shows its normal "couldn't reach NOAA" messages instead.
 
 // Change the version when the list below changes, so the old cache gets replaced
-const CACHE = "shine-v2";
+const CACHE = "shine-v3";
 
 const APP_FILES = [
     "./",
@@ -57,7 +57,9 @@ self.addEventListener("fetch", (event) => {
 async function networkFirst(request) {
     const cache = await caches.open(CACHE);
     try {
-        const response = await fetch(request);
+        // "no-cache": always ask the server if the file changed (skips the browser's HTTP cache).
+        // request.url instead of request: a page navigation request can't be given extra options.
+        const response = await fetch(request.url, { cache: "no-cache" });
         if (response.ok) cache.put(request, response.clone());   // a response can only be read once, so store a copy
         return response;
     } catch (err) {
