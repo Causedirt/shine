@@ -876,6 +876,33 @@ if ("serviceWorker" in navigator) {
     });
 }
 
+// Install button. Chrome/Edge fire "beforeinstallprompt" when the app can be installed and isn't yet.
+// We keep that event and show our own button; clicking it opens the browser's install dialog.
+// Browsers without this event (Safari, Firefox) never fire it, so the button just stays hidden.
+const installButton = document.getElementById("install-button");
+let installPrompt = null;
+
+window.addEventListener("beforeinstallprompt", (event) => {
+    event.preventDefault();      // don't show Chrome's own little install bar, we have a button
+    installPrompt = event;
+    installButton.hidden = false;
+});
+
+installButton.addEventListener("click", async () => {
+    if (!installPrompt) return;
+    installPrompt.prompt();                      // the browser's "Install Shine?" dialog
+    const { outcome } = await installPrompt.userChoice;   // "accepted" or "dismissed"
+    console.log("Install:", outcome);
+    installPrompt = null;                        // each event can only be used once
+    installButton.hidden = true;
+});
+
+// Installed (by our button or from the browser menu): no need for the button any more
+window.addEventListener("appinstalled", () => {
+    installPrompt = null;
+    installButton.hidden = true;
+});
+
 // Browsers slow timers down in hidden tabs. When the user comes back, update straight away
 // (but only if the data is more than 5 minutes old, so quick tab switches don't re-download).
 document.addEventListener("visibilitychange", () => {
