@@ -243,6 +243,66 @@ section:has(#forecast) {
     color: rgba(230, 236, 255, 0.75);
 }
 
+/* Info icons: a small "i" after a heading. Hovering it (mouse) or tapping it (phone: the tap gives it
+   focus, thanks to tabindex="0") shows the explanation. Tapping anywhere else hides it again. */
+
+/* The explanation is placed relative to the heading or label it sits in, and is as wide as it */
+section h2, .label {
+    position: relative;
+}
+
+.info {
+    cursor: help;
+    outline: none;
+}
+
+.info-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.15rem;
+    height: 1.15rem;
+    margin-left: 4px;
+    border: 1px solid rgba(230, 236, 255, 0.45);
+    border-radius: 50%;
+    font-size: 0.75rem;
+    font-weight: bold;
+    font-style: italic;
+    font-family: Georgia, serif;
+    color: rgba(230, 236, 255, 0.75);
+    vertical-align: middle;
+}
+
+.info:hover .info-icon,
+.info:focus .info-icon {
+    color: #6dffb0;
+    border-color: #6dffb0;
+}
+
+.info-text {
+    display: none;
+    position: absolute;
+    top: calc(100% + 6px);   /* just below the heading */
+    left: 0;
+    right: 0;
+    z-index: 10;             /* on top of the cards below */
+    padding: 12px 14px;
+    background: rgba(5, 10, 34, 0.97);
+    border: 1px solid rgba(109, 255, 176, 0.3);
+    border-radius: 12px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+    font-size: 0.85rem;
+    font-weight: normal;
+    line-height: 1.45;
+    color: rgba(230, 236, 255, 0.9);
+    cursor: auto;
+}
+
+.info:hover .info-text,
+.info:focus .info-text {
+    display: block;
+}
+
 .big {
     font-size: 2.2rem;
     font-weight: bold;

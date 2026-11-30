@@ -76,7 +76,7 @@
 
         <main>
             <section>
-                <h2>Current Kp</h2>
+                <h2>Current Kp <span class="info" tabindex="0"><span class="info-icon" aria-hidden="true">i</span><span class="info-text" role="tooltip">Kp is a 0–9 scale for how disturbed Earth's magnetic field is, measured by magnetometers around the world and summed up over 3 hours. Higher Kp pushes the aurora further south: Kp 1–2 reaches Lapland, about Kp 5 central Sweden, Kp 6–7 southern Scandinavia. "Estimated" means NOAA's quick live value, before the final one is measured.</span></span></h2>
                 <p id="kp-now">…</p>
                 <p id="updated" class="note">Loading Kp from NOAA…</p>
             </section>
@@ -94,22 +94,23 @@
             </section>
 
             <section>
-                <h2>Chance to see aurora</h2>
+                <h2>Chance to see aurora <span class="info" tabindex="0"><span class="info-icon" aria-hidden="true">i</span><span class="info-text" role="tooltip"><b>Activity</b>: how likely the aurora reaches your place at the current Kp. What counts is your <i>geomagnetic</i> latitude (distance from the magnetic pole, which sits over Canada). The model puts 50% at geomagnetic latitude 69° − 2.3 × Kp and fades smoothly on both sides. <b>Sun</b>: aurora needs darkness, so the chance is 0 with the Sun above −6° and full below −12°. <b>Clouds</b>: multiplied by the clear part of the sky. <b>Kp needed</b>: the Kp that gives 50% activity here. This is a rough model fitted to rules of thumb, not an official forecast.</span></span></h2>
                 <p id="aurora-chance">…</p>
                 <p id="chance-details">Waiting for your location and Kp data…</p>
+                <p id="kp-needed"></p>
                 <p id="best-time"></p>
             </section>
 
             <section id="wind-card">
-                <h2>Solar wind right now</h2>
+                <h2>Solar wind right now <span class="info" tabindex="0"><span class="info-icon" aria-hidden="true">i</span><span class="info-text" role="tooltip">The solar wind is a stream of charged particles and magnetic field from the Sun. It's measured by spacecraft 1.5 million km towards the Sun (at the L1 point), so what you see here reaches Earth about 30–60 minutes later. It's the earliest warning of aurora: it changes minute by minute, while Kp lags behind.</span></span></h2>
                 <div class="wind-stats">
                     <div>
-                        <p class="label">Speed</p>
+                        <p class="label">Speed <span class="info" tabindex="0"><span class="info-icon" aria-hidden="true">i</span><span class="info-text" role="tooltip">How fast the solar wind moves, in km/s. Normal is about 300–450 km/s. Faster wind carries more energy and hits Earth's magnetic field harder: above 450 is faster than normal, above 600 is a strong push, often after an eruption on the Sun or from a coronal hole.</span></span></p>
                         <p id="wind-speed" class="big">…</p>
                         <p id="wind-speed-note" class="note"></p>
                     </div>
                     <div>
-                        <p class="label">Bz (magnetic field, north–south)</p>
+                        <p class="label">Bz (magnetic field, north–south) <span class="info" tabindex="0"><span class="info-icon" aria-hidden="true">i</span><span class="info-text" role="tooltip">Bz is the north–south part of the magnetic field carried by the solar wind. <b>nT</b> (nanotesla) is the unit: one billionth of a tesla. For scale, Earth's own field at the ground is about 50 000 nT. When Bz points <b>south</b> (negative) it links up with Earth's northward field and lets energy in, which powers the aurora. North (positive) mostly blocks it. Bz at −5 nT or lower for half an hour or more is a very good sign.</span></span></p>
                         <p id="wind-bz" class="big">…</p>
                         <p id="wind-bz-note" class="note"></p>
                     </div>
@@ -118,7 +119,7 @@
             </section>
 
             <section>
-                <h2>Forecast</h2>
+                <h2>Forecast <span class="info" tabindex="0"><span class="info-icon" aria-hidden="true">i</span><span class="info-text" role="tooltip">NOAA's Kp in 3-hour blocks, in your local time. Observed = measured, estimated = preliminary, predicted = forecast. The activity line uses each block's Kp for your place, the cloud line is the weather forecast, and warm-tinted blocks are daylight. Predictions more than a day ahead are rough.</span></span></h2>
                 <div class="chart-box">
                     <canvas id="kp-chart"></canvas>
                 </div>

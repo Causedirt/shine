@@ -330,6 +330,13 @@ function auroraChance(kp, lat, lon) {
     return 100 / (1 + Math.exp(-d / SOFTNESS));
 }
 
+// The Kp that gives a 50% activity chance at this place.
+// It's the chance formula solved for Kp: mlat = LAT50_AT_KP0 - LAT50_SHIFT * kp
+function kpNeeded(lat, lon) {
+    const mlat = Math.abs(geomagLat(lat, lon));
+    return (LAT50_AT_KP0 - mlat) / LAT50_SHIFT;
+}
+
 let cloudCover = null;          // percent, right now, for the current place
 let hourlyClouds = new Map();   // UTC timestamp (ms) → cloud cover (%), for the coming days
 
@@ -415,6 +422,21 @@ function updateBestTime() {
 }
 
 function updateChance() {
+    // Kp needed here: only depends on the place, so show it even before Kp data arrives
+    const needEl = document.getElementById("kp-needed");
+    if (place === null) {
+        needEl.textContent = "";
+    } else {
+        const need = kpNeeded(place.lat, place.lon);
+        if (need <= 0) {
+            needEl.textContent = "Aurora possible here at any Kp";
+        } else if (need > 9) {
+            needEl.textContent = "Needs more than Kp 9 here: extremely rare";
+        } else {
+            needEl.textContent = `Needed here: about Kp ${Math.round(need)}`;
+        }
+    }
+
     updateChanceLine();   // the chart line only needs the place, not the current Kp
     updateSky();
     updateBestTime();
