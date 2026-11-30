@@ -64,9 +64,9 @@
         </div>
 
         <header>
-            <!-- The title is an image (letters as shapes), so phone dark modes can't recolor it.
-                 alt="Shine" is what screen readers and search engines read. -->
-            <h1><img src="title.svg" alt="Shine"></h1>
+            <!-- The title is title.svg drawn onto a canvas by app.js. Phone dark modes (Samsung) recolor
+                 text and even images, but leave canvas pixels alone. aria-label is what screen readers read. -->
+            <h1><canvas id="title" role="img" aria-label="Shine"></canvas></h1>
             <p class="tagline">Northern lights forecast</p>
             <!-- Hidden until the browser says the app can be installed (see app.js) -->
             <button id="install-button" type="button" hidden>Install app</button>

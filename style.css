@@ -134,9 +134,11 @@ header h1 {
 
 /* title.svg: the word "Shine" in Unbounded 800, drawn as shapes with the aurora gradient.
    The height grows with the screen, between a min and a max. */
-header h1 img {
-    height: clamp(2.7rem, 12vw, 4.7rem);
-    width: auto;
+header h1 canvas {
+    --title-height: clamp(2.7rem, 12vw, 4.7rem);
+    display: block;
+    height: var(--title-height);
+    width: calc(var(--title-height) * 3.965);   /* title.svg is 3.965 times wider than tall */
     margin: 8px 0;
 }
 

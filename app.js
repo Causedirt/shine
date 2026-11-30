@@ -1,6 +1,27 @@
 console.log("I just want to see you Shine");
 
 
+// Title: draw title.svg onto the canvas in the header.
+// A canvas has its own pixel grid. For sharp edges it needs as many pixels as the screen really has:
+// devicePixelRatio is screen pixels per CSS pixel (about 3 on many phones).
+const titleCanvas = document.getElementById("title");
+const titleImage = new Image();
+
+function drawTitle() {
+    const ratio = window.devicePixelRatio || 1;
+    const width = Math.round(titleCanvas.clientWidth * ratio);    // clientWidth: size set by the CSS
+    const height = Math.round(titleCanvas.clientHeight * ratio);
+    if (width === 0 || !titleImage.complete) return;
+    titleCanvas.width = width;     // setting the size also clears the canvas
+    titleCanvas.height = height;
+    titleCanvas.getContext("2d").drawImage(titleImage, 0, 0, width, height);
+}
+
+titleImage.addEventListener("load", drawTitle);
+window.addEventListener("resize", drawTitle);   // the CSS size changes with the screen width
+titleImage.src = "title.svg";
+
+
 // Fetch data
 
 const url = "https://services.swpc.noaa.gov/products/noaa-planetary-k-index-forecast.json"
