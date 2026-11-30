@@ -17,7 +17,8 @@ Oskar is a physics student in Lund, Sweden. He is building this project **to lea
 - Files: `index.html`, `style.css`, `app.js` in one folder; open `index.html` in the browser (or use VS Code Live Server).
 - Target: show the aurora chance for a chosen location, plus a Kp forecast chart. Lund is NOT the default. Location: try browser geolocation first, with a city picker as fallback and to change place. Aurora chance comes from a latitude-based formula (auroral oval / geomagnetic latitude), not hand-set per-city thresholds.
 - Charts use Chart.js 4.4.1 from the jsDelivr CDN (chosen because it's what he'd use in a job).
-- Title font: Unbounded 800 from Google Fonts, subset to the letters of "Shine". For the offline PWA (step 12), Chart.js and the font must be cached by the service worker or self-hosted.
+- Title: `title.svg`, the word "Shine" in Unbounded 800 converted to outlines with the aurora gradient baked in (no web font is loaded). It's an image because Samsung Internet's forced dark mode recolors CSS text and ignores `color-scheme`. Chart.js is cached by the service worker for offline use.
+- Hosted on GitHub Pages: https://causedirt.github.io/shine/ (repo Causedirt/shine). PWA: `manifest.json`, `sw.js`, `icons/`. Bump `CACHE` in `sw.js` when its file list changes.
 - Later goal: installable PWA and a Play Store app via PWABuilder (see PLAN.md steps 11-13).
 
 ## Data (NOAA SWPC, free, no API key, works from the browser via fetch)

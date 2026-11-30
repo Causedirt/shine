@@ -121,20 +121,8 @@ header {
 }
 
 header h1 {
-    display: inline-block;      /* so the gradient spans just the word, not the whole page width */
     margin: 0;
-    font-family: "Unbounded", system-ui, sans-serif;   /* fallbacks if the font can't load */
-    font-size: clamp(3.2rem, 14vw, 5.5rem);   /* grows with the screen, between a min and a max */
-    font-weight: 800;
-    letter-spacing: -0.02em;    /* big text looks better slightly tighter */
-    line-height: 1.15;
-
-    /* Aurora-colored letters, layered like a real aurora: purple on top, then teal,
-       green, and a bright white-green lower edge. Painted as a background, cut to the text. */
-    background: linear-gradient(to bottom, #b388ff 10%, #7fb8ff 35%, #5ee0e6 50%, #6dffb0 72%, #e6fff1 95%);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
+    line-height: 0;   /* no extra space around the image */
 
     /* A dark shadow keeps it readable on a bright day sky; the green one makes it glow */
     filter:
@@ -142,6 +130,14 @@ header h1 {
         drop-shadow(0 0 16px rgba(109, 255, 176, 0.35));
 
     animation: title-glow 6s ease-in-out infinite alternate;
+}
+
+/* title.svg: the word "Shine" in Unbounded 800, drawn as shapes with the aurora gradient.
+   The height grows with the screen, between a min and a max. */
+header h1 img {
+    height: clamp(2.7rem, 12vw, 4.7rem);
+    width: auto;
+    margin: 8px 0;
 }
 
 /* The glow slowly brightens and fades, like the aurora itself */

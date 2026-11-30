@@ -4,7 +4,7 @@
 // so offline the page shows its normal "couldn't reach NOAA" messages instead.
 
 // Change the version when the list below changes, so the old cache gets replaced
-const CACHE = "shine-v1";
+const CACHE = "shine-v2";
 
 const APP_FILES = [
     "./",
@@ -12,14 +12,15 @@ const APP_FILES = [
     "style.css",
     "app.js",
     "logo.svg",
+    "title.svg",
     "manifest.json",
     "icons/icon-192.png",
     "icons/icon-512.png",
     "https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js",
 ];
 
-// Libraries and fonts from other sites: their URLs never change content, so the cached copy is fine
-const CACHE_FIRST_HOSTS = ["cdn.jsdelivr.net", "fonts.googleapis.com", "fonts.gstatic.com"];
+// Libraries from other sites: their URLs never change content, so the cached copy is fine
+const CACHE_FIRST_HOSTS = ["cdn.jsdelivr.net"];
 
 // install: runs once when a new version of this file is found. Download and store the app files.
 self.addEventListener("install", (event) => {
