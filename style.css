@@ -310,3 +310,11 @@ input:focus {
 #gps-button {
     width: 100%;
 }
+
+/* Tells browsers (Samsung Internet) that the site has its own dark theme,
+   so they should not force-darken it. Shine is always dark, so this changes nothing visible. */
+@media (prefers-color-scheme: dark) {
+    :root {
+        color-scheme: dark;
+    }
+}
